@@ -352,6 +352,15 @@ fn test_2536() {
 }
 
 #[test]
+fn test_2778() {
+    for (rst, nums) in [(21, vec![1, 2, 3, 4]), (63, vec![2, 7, 1, 19, 18, 3])] {
+        println!("* {nums:?}");
+        assert_eq!(Sol2778::sum_of_squares(nums), rst);
+        println!(":: {rst:?}");
+    }
+}
+
+#[test]
 fn test_2780() {
     for (rst, nums) in [
         (2, vec![1, 2, 2, 2]),

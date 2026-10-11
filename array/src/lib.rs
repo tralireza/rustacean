@@ -621,6 +621,19 @@ impl Sol2536 {
     }
 }
 
+/// 2778 Sum of Squares of Special Elements
+struct Sol2778 {}
+
+impl Sol2778 {
+    pub fn sum_of_squares(nums: Vec<i32>) -> i32 {
+        nums.iter()
+            .enumerate()
+            .filter(|&(i, _)| nums.len() % (i + 1) == 0)
+            .map(|(_, &n)| n * n)
+            .sum()
+    }
+}
+
 /// 2780m Minimum Index of a Valid Split
 struct Sol2780;
 
