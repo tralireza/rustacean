@@ -318,3 +318,12 @@ fn test_3443() {
         assert_eq!(Sol3443::max_distance(s, k), rst);
     }
 }
+
+#[test]
+fn test_3723() {
+    for (rst, num, sum) in [("30", 2, 3), ("98", 2, 17), ("", 1, 10)] {
+        println!("* {num} {sum}");
+        assert_eq!(Sol3723::max_sum_of_squares(num, sum), rst);
+        println!(":: {rst:?}");
+    }
+}

@@ -1174,5 +1174,28 @@ impl Sol3443 {
     }
 }
 
+/// 3723m Maximize Sum of Squares of Digits
+struct Sol3723 {}
+
+impl Sol3723 {
+    pub fn max_sum_of_squares(num: i32, sum: i32) -> String {
+        if sum > 9 * num {
+            return String::new();
+        }
+
+        let q = sum / 9;
+        let mut s = "9".repeat(q as usize);
+
+        let r = sum % 9;
+        if r > 0 {
+            s.push(char::from_digit(r as u32, 10).unwrap());
+        }
+
+        s.push_str(&"0".repeat(num as usize - s.len()));
+
+        s
+    }
+}
+
 #[cfg(test)]
 mod tests;
