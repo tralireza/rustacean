@@ -447,6 +447,47 @@ impl Sol1267 {
     }
 }
 
+/// 1254m Number of Closed Islands
+struct Sol1254;
+
+impl Sol1254 {
+    pub fn closed_island(mut grid: Vec<Vec<i32>>) -> i32 {
+        let (m, n) = (grid.len(), grid[0].len());
+
+        fn sink(grid: &mut Vec<Vec<i32>>, r: usize, c: usize) {
+            if r >= grid.len() || c >= grid[0].len() || grid[r][c] != 0 {
+                return;
+            }
+            grid[r][c] = 1;
+            sink(grid, r + 1, c);
+            sink(grid, r.wrapping_sub(1), c);
+            sink(grid, r, c + 1);
+            sink(grid, r, c.wrapping_sub(1));
+        }
+
+        // Sink all border-connected islands
+        for r in 0..m {
+            for c in 0..n {
+                if (r == 0 || r == m - 1 || c == 0 || c == n - 1) && grid[r][c] == 0 {
+                    sink(&mut grid, r, c);
+                }
+            }
+        }
+
+        // Count remaining islands
+        let mut count = 0;
+        for r in 0..m {
+            for c in 0..n {
+                if grid[r][c] == 0 {
+                    count += 1;
+                    sink(&mut grid, r, c);
+                }
+            }
+        }
+        count
+    }
+}
+
 /// 1298h Maximum Candies You Can Get from Boxes
 struct Sol1298 {}
 

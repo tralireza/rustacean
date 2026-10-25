@@ -188,6 +188,46 @@ fn test_1267() {
 }
 
 #[test]
+fn test_1254() {
+    for (rst, grid) in [
+        (
+            2,
+            vec![
+                vec![1, 1, 1, 1, 1, 1, 1, 0],
+                vec![1, 0, 0, 0, 0, 1, 1, 0],
+                vec![1, 0, 1, 0, 1, 1, 1, 0],
+                vec![1, 0, 0, 0, 0, 1, 0, 1],
+                vec![1, 1, 1, 1, 1, 1, 1, 0],
+            ],
+        ),
+        (
+            1,
+            vec![
+                vec![0, 0, 1, 0, 0],
+                vec![0, 1, 0, 1, 0],
+                vec![0, 1, 1, 1, 0],
+            ],
+        ),
+        (
+            2,
+            vec![
+                vec![1, 1, 1, 1, 1, 1, 1],
+                vec![1, 0, 0, 0, 0, 0, 1],
+                vec![1, 0, 1, 1, 1, 0, 1],
+                vec![1, 0, 1, 0, 1, 0, 1],
+                vec![1, 0, 1, 1, 1, 0, 1],
+                vec![1, 0, 0, 0, 0, 0, 1],
+                vec![1, 1, 1, 1, 1, 1, 1],
+            ],
+        ),
+    ] {
+        println!("* {grid:?}");
+        assert_eq!(Sol1254::closed_island(grid), rst);
+        println!(":: {rst:?}");
+    }
+}
+
+#[test]
 fn test_1298() {
     for (rst, status, candies, keys, contained_boxes, initial_boxes) in [
         (
