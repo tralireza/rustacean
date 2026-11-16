@@ -131,18 +131,19 @@ impl Sol2243 {
             let mut s = s.clone();
             while s.len() > k {
                 s = s
-                    .as_bytes()
+                    .chars()
+                    .collect::<Vec<_>>()
                     .chunks(k)
-                    .map(|chars| {
-                        chars
-                            .iter()
-                            .map(|chr| (chr - b'0') as u32)
+                    .map(|chrs| {
+                        chrs.iter()
+                            .flat_map(|chr| chr.to_digit(10))
                             .sum::<u32>()
                             .to_string()
                     })
                     .collect::<Vec<String>>()
                     .join("");
             }
+
             s
         });
 
