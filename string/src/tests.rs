@@ -186,6 +186,15 @@ fn test_1163() {
 }
 
 #[test]
+fn test_1392() {
+    for (rst, s) in [("l", "level"), ("abab", "ababab"), ("aa", "aaa")] {
+        println!("* {s}");
+        assert_eq!(Sol1392::longest_prefix(s.to_string()), rst);
+        println!(":: {rst}");
+    }
+}
+
+#[test]
 fn test_1513() {
     for (rst, s) in [(9, "0110111"), (2, "101"), (21, "111111")] {
         println!("* {s:?}");

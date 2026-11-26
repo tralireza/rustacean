@@ -408,6 +408,40 @@ impl Sol1163 {
     }
 }
 
+/// 1392h Longest Happy Prefix
+struct Sol1392 {}
+
+impl Sol1392 {
+    /// Robin-Karp: (rolling hash algorithm)
+    pub fn longest_prefix(s: String) -> String {
+        const M: i64 = 1e9 as i64 + 9;
+        const B: i64 = 31; // base: > |alphabets| (> 26)
+
+        let (longest, ..) = s
+            .bytes()
+            .zip(s.bytes().rev())
+            .take(s.len() - 1)
+            .enumerate()
+            .fold((0, 1, 0, 0), |(mut longest, e, pfx, sfx), (i, (p, s))| {
+                let pfx = (pfx * B + (p - b'a' + 1) as i64) % M;
+                let sfx = ((s - b'a' + 1) as i64 * e + sfx) % M;
+                let e = e * B % M;
+
+                if pfx == sfx {
+                    longest = i + 1;
+                }
+
+                println!("-> {sfx:>7} {pfx:>7} ~ {longest}");
+
+                (longest, e, pfx, sfx)
+            });
+
+        // s.truncate(longest);
+        // s
+        s[..longest].to_string()
+    }
+}
+
 /// 1513m Number of Substrings With Only 1s
 struct Sol1513 {}
 
