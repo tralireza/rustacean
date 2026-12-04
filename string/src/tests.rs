@@ -372,3 +372,12 @@ fn test_3442() {
         assert_eq!(Sol3442::max_difference(s), rst);
     }
 }
+
+#[test]
+fn test_3884() {
+    for (rst, s) in [(1, "abcacbd"), (1, "abc"), (-1, "abcdab")] {
+        println!("* {s}");
+        assert_eq!(Sol3884::first_matching_index(s.to_string()), rst);
+        println!(":: {rst}");
+    }
+}

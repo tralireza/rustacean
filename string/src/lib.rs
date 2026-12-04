@@ -709,5 +709,22 @@ impl Sol3442 {
     }
 }
 
+/// 3884 First Matching Character From Both Ends
+struct Sol3884 {}
+
+impl Sol3884 {
+    pub fn first_matching_index(s: String) -> i32 {
+        println!("-> {}  [.div_ceil(): {}]", s.len(), s.len().div_ceil(2));
+        println!("-> {}", s.len() + 1 / 2);
+
+        s.chars()
+            .zip(s.chars().rev())
+            .take((s.len() >> 1) + (s.len() & 1))
+            .position(|(l, r)| l == r)
+            .map(|p| p as i32)
+            .unwrap_or(-1)
+    }
+}
+
 #[cfg(test)]
 mod tests;
