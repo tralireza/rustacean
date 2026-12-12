@@ -555,5 +555,24 @@ impl TaskManager3408 {
     }
 }
 
+/// 3732m Maximum Product of Three Elements After One Replacement
+struct Sol3732 {}
+
+impl Sol3732 {
+    /// 3 <= N <= 10^5, -10^5 <= N_i <= 10^5
+    pub fn max_product(nums: Vec<i32>) -> i64 {
+        use std::collections::BinaryHeap;
+
+        let mut pq: BinaryHeap<i32> = nums.iter().map(|&n| n.abs()).collect();
+        println!("-> PQ: {pq:?}");
+
+        (0..2)
+            .filter_map(|_| pq.pop())
+            .map(i64::from)
+            .product::<i64>()
+            * 100_000
+    }
+}
+
 #[cfg(test)]
 mod tests;

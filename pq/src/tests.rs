@@ -249,3 +249,15 @@ fn test_3408() {
 
     assert_eq!(o.exec_top(), 5);
 }
+
+#[test]
+fn test_3732() {
+    for (rst, nums) in [
+        (3_500_000, vec![-5, 7, 0]),
+        (1_200_000, vec![-4, -2, -1, -3]),
+    ] {
+        println!("* {nums:?}");
+        assert_eq!(Sol3732::max_product(nums), rst);
+        println!(":: {rst:?}");
+    }
+}
