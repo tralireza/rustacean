@@ -204,6 +204,15 @@ fn test_1513() {
 }
 
 #[test]
+fn test_1844() {
+    for (rst, s) in [("abcdef", "a1c1e1"), ("abbdcfdhe", "a1b2c3d4e")] {
+        println!("* {s}");
+        assert_eq!(Sol1844::replace_digits(s.to_string()), rst);
+        println!(":: {rst:?}");
+    }
+}
+
+#[test]
 fn test_1876() {
     for (rst, s) in [(1, "xyzzaz"), (4, "aababcabc")] {
         println!("* {s:?}");

@@ -459,6 +459,22 @@ impl Sol1513 {
     }
 }
 
+/// 1844 Replace All Digits with Characters
+struct Sol1844 {}
+
+impl Sol1844 {
+    pub fn replace_digits(s: String) -> String {
+        let mut rst: Vec<_> = s.bytes().collect();
+        for (i, (chr, shift)) in s.bytes().zip(s.bytes().skip(1)).step_by(2).enumerate() {
+            println!("-> {chr:?} {}", shift - b'0');
+            rst[2 * i + 1] = chr + (shift - b'0');
+        }
+        println!("-> {rst:?}");
+
+        rst.into_iter().map(|chr| chr as char).collect()
+    }
+}
+
 /// 1876 Substrings of Size Three with Distinct Characters
 struct Sol1876 {}
 
