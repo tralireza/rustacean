@@ -1041,6 +1041,46 @@ impl Sol1931 {
     }
 }
 
+/// 2088h Count Fertile Pyramids in a Land
+struct Sol2088 {}
+
+impl Sol2088 {
+    pub fn count_pyramids(grid: Vec<Vec<i32>>) -> i32 {
+        let (rows, cols) = (grid.len(), grid[0].len());
+
+        let mut hs = vec![vec![0; cols]; rows];
+        let mut pyramids = 0;
+
+        for r in (0..rows).rev() {
+            for c in (0..cols) {
+                if grid[r][c] == 0 {
+                    hs[r][c] = -1;
+                } else if r + 1 == rows || c == 0 || c + 1 == cols {
+                    hs[r][c] = 0;
+                } else {
+                    hs[r][c] = 1 + hs[r + 1][c].min(hs[r + 1][c + 1]).min(hs[r + 1][c - 1]);
+                    pyramids += hs[r][c];
+                }
+            }
+        }
+
+        for r in (0..rows) {
+            for c in (0..cols) {
+                if grid[r][c] == 0 {
+                    hs[r][c] = -1;
+                } else if r == 0 || c == 0 || c + 1 == cols {
+                    hs[r][c] = 0;
+                } else {
+                    hs[r][c] = 1 + hs[r - 1][c].min(hs[r - 1][c + 1]).min(hs[r - 1][c - 1]);
+                    pyramids += hs[r][c];
+                }
+            }
+        }
+
+        pyramids
+    }
+}
+
 /// 2140m Solving Questions With Brainpower
 struct Sol2140;
 

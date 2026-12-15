@@ -323,6 +323,27 @@ fn bench_1931_array(b: &mut test::Bencher) {
 }
 
 #[test]
+fn test_2088() {
+    for (rst, grid) in [
+        (2, vec![vec![0, 1, 1, 0], vec![1, 1, 1, 1]]),
+        (2, vec![vec![1, 1, 1], vec![1, 1, 1]]),
+        (
+            13,
+            vec![
+                vec![1, 1, 1, 1, 0],
+                vec![1, 1, 1, 1, 1],
+                vec![1, 1, 1, 1, 1],
+                vec![0, 1, 0, 0, 1],
+            ],
+        ),
+    ] {
+        println!("* {grid:?}");
+        assert_eq!(Sol2088::count_pyramids(grid), rst);
+        println!(":: {rst:?}");
+    }
+}
+
+#[test]
 fn test_2140() {
     for (rst, questions) in [
         (5, vec![vec![3, 2], vec![4, 3], vec![4, 4], vec![2, 5]]),
