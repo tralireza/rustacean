@@ -791,6 +791,44 @@ impl Sol1976 {
     }
 }
 
+/// 1992m Find All Groups of Farmland
+struct Sol1992 {}
+
+impl Sol1992 {
+    pub fn find_farmland(land: Vec<Vec<i32>>) -> Vec<Vec<i32>> {
+        use std::collections::VecDeque;
+
+        let (rows, cols) = (land.len(), land[0].len());
+        let mut seen = vec![vec![false; cols]; rows];
+
+        let mut coords = Vec::new();
+
+        for r in 0..rows {
+            for c in 0..cols {
+                if land[r][c] == 1 && !seen[r][c] {
+                    let (mut r_last, mut c_last) = (r, c);
+
+                    let mut bfs = VecDeque::from([(r, c)]);
+                    seen[r][c] = true;
+                    while let Some((r, c)) = bfs.pop_front() {
+                        (r_last, c_last) = (r, c);
+                        for (r, c) in [(r, c + 1), (r + 1, c)] {
+                            if r < rows && c < cols && land[r][c] == 1 && !seen[r][c] {
+                                seen[r][c] = true;
+                                bfs.push_back((r, c));
+                            }
+                        }
+                    }
+
+                    coords.push([r, c, r_last, c_last].map(|x| x as i32).to_vec());
+                }
+            }
+        }
+
+        coords
+    }
+}
+
 /// 2127h Maximum Employees to Be Invited to a Meeting
 struct Sol2127;
 

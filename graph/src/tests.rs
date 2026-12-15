@@ -329,6 +329,27 @@ fn test_1976() {
 }
 
 #[test]
+fn test_1992() {
+    for (rst, land) in [
+        (
+            vec![[0, 0, 0, 0], [1, 1, 2, 2]],
+            vec![vec![1, 0, 0], vec![0, 1, 1], vec![0, 1, 1]],
+        ),
+        (vec![[0, 0, 1, 1]], vec![vec![1, 1], vec![1, 1]]),
+        (vec![], vec![vec![0]]),
+    ] {
+        println!("* {land:?}");
+        assert_eq!(
+            Sol1992::find_farmland(land),
+            rst.iter()
+                .map(|a| a.iter().copied().collect::<Vec<_>>())
+                .collect::<Vec<_>>()
+        );
+        println!(":: {rst:?}");
+    }
+}
+
+#[test]
 fn test_2127() {
     for (rst, favorite) in [
         (3, vec![2, 2, 1, 2]),
