@@ -231,6 +231,29 @@ fn test_1957() {
 }
 
 #[test]
+fn test_1961() {
+    for (rst, s, words) in [
+        (
+            true,
+            "iloveleetcode",
+            vec!["i", "love", "leetcode", "apples"],
+        ),
+        (
+            false,
+            "iloveleetcode",
+            vec!["apples", "i", "love", "leetcode"],
+        ),
+    ] {
+        println!("* {s} {words:?}");
+        assert_eq!(
+            Sol1961::is_prefix_string(s.to_string(), words.iter().map(|w| w.to_string()).collect()),
+            rst
+        );
+        println!(":: {rst:?}");
+    }
+}
+
+#[test]
 fn test_2138() {
     macro_rules! s {
         ($s:expr) => {

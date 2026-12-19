@@ -525,6 +525,21 @@ impl Sol1957 {
     }
 }
 
+/// 1961 Check If String Is a Prefix of Array
+struct Sol1961 {}
+
+impl Sol1961 {
+    pub fn is_prefix_string(s: String, words: Vec<String>) -> bool {
+        words
+            .iter()
+            .scan("".to_string(), |words, w| {
+                words.push_str(w);
+                Some(words.clone())
+            })
+            .any(|words| s == words)
+    }
+}
+
 /// 2138 Divide a String Into Group of Size K
 struct Sol2138 {}
 
