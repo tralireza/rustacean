@@ -29,6 +29,25 @@ impl Sol1910 {
     }
 }
 
+/// 2104m Sum of Subarray Ranges
+struct Sol2104 {}
+
+impl Sol2104 {
+    pub fn sub_array_ranges(nums: Vec<i32>) -> i64 {
+        let mut ranges = 0;
+        for (i, &l) in nums.iter().enumerate() {
+            let (mut x, mut n) = (l, l);
+            for &r in nums[i..].iter() {
+                x = x.max(r);
+                n = n.min(r);
+                ranges += (x - n) as i64;
+            }
+        }
+
+        ranges
+    }
+}
+
 /// 3174 Clear Digits
 struct Sol3174;
 
@@ -55,24 +74,4 @@ impl Sol3174 {
 }
 
 #[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn test_1910() {
-        assert_eq!(
-            Sol1910::remove_occurrences("daabcbaabcbc".to_string(), "abc".to_string()),
-            "dab".to_string()
-        );
-        assert_eq!(
-            Sol1910::remove_occurrences("axxxxyyyyb".to_string(), "xy".to_string()),
-            "ab".to_string()
-        );
-    }
-
-    #[test]
-    fn test_3174() {
-        assert_eq!(Sol3174::clear_digits("abc".to_string()), "abc".to_string());
-        assert_eq!(Sol3174::clear_digits("cb34".to_string()), "".to_string());
-    }
-}
+mod tests;
