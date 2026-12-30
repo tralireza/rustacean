@@ -330,14 +330,16 @@ impl Sol2053 {
         use std::collections::HashMap;
 
         let freqs = arr.iter().fold(HashMap::new(), |mut freqs, s| {
-            freqs.entry(s).and_modify(|f| *f += 1).or_insert(1);
+            // freqs.entry(s).and_modify(|f| *f += 1).or_insert(1);
+            *freqs.entry(s.as_str()).or_insert(0) += 1;
             freqs
         });
 
         println!("-> {freqs:?}");
 
         arr.iter()
-            .filter(|s| freqs.get(s) == Some(&1))
+            //.filter(|s| freqs.get(s) == Some(&1))
+            .filter(|s| freqs.get(s.as_str()) == Some(&1))
             .nth(k as usize - 1)
             .cloned()
             .unwrap_or_default()
