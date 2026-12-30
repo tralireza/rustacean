@@ -156,6 +156,25 @@ fn test_1865() {
 }
 
 #[test]
+fn test_2053() {
+    for (rst, arr, k) in [
+        ("a", vec!["d", "b", "c", "b", "c", "a"], 2),
+        ("aaa", vec!["aaa", "aa", "a"], 1),
+        ("", vec!["a", "b", "a"], 3),
+    ] {
+        println!("* {arr:?} {k}");
+        assert_eq!(
+            Sol2053::kth_distinct(
+                arr.into_iter().map(|s| s.to_string()).collect::<Vec<_>>(),
+                k
+            ),
+            rst.to_string()
+        );
+        println!(":: {rst:?}");
+    }
+}
+
+#[test]
 fn test_2206() {
     for (rst, nums) in [(true, vec![3, 2, 3, 2, 2, 2]), (false, vec![1, 2, 3, 4])] {
         assert_eq!(Sol2206::divide_array(nums), rst);

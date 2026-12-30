@@ -322,6 +322,28 @@ impl Sol1865 {
     }
 }
 
+/// 2053 Kth Distinct String in an Array
+struct Sol2053 {}
+
+impl Sol2053 {
+    pub fn kth_distinct(arr: Vec<String>, k: i32) -> String {
+        use std::collections::HashMap;
+
+        let freqs = arr.iter().fold(HashMap::new(), |mut freqs, s| {
+            freqs.entry(s).and_modify(|f| *f += 1).or_insert(1);
+            freqs
+        });
+
+        println!("-> {freqs:?}");
+
+        arr.iter()
+            .filter(|s| freqs.get(s) == Some(&1))
+            .nth(k as usize - 1)
+            .cloned()
+            .unwrap_or_default()
+    }
+}
+
 /// 2206 Divide Array Into Equal Pairs
 struct Sol2206;
 
